@@ -10,17 +10,19 @@ gsap.registerPlugin(ScrollTrigger);
 // Each entry is one chapter of the page: the values S should have by the end of that chapter.
 // Anything not listed keeps its previous value, so each chapter only says what changes.
 export const CHAPTERS = [
-  { id: 'plan',    cam: { az: 0.0, pol: 0.05, rad: 420, ty: 0,  shift: 0 } },
+  { id: 'plan',    cam: { az: 0.0, pol: 0.05, rad: 250, ty: 0,  shift: 0 } },
   { id: 'rise',    cam: { az: 0.6, pol: 0.95, rad: 520, ty: 60, shift: 0.55 },  set: { wire: 1 } },
   { id: 'city',    cam: { az: 1.7, pol: 1.05, rad: 640, ty: 50, shift: -0.55 }, set: { city: 1 } },
-  { id: 'frame',   cam: { az: 2.5, pol: 1.25, rad: 380, ty: 70, shift: 0.55 },  set: { frame: 1 } },
+  { id: 'frame',   cam: { az: 2.5, pol: 1.25, rad: 300, ty: 70, shift: 0.55 },  set: { frame: 1 } },
   { id: 'skin',    cam: { az: 3.4, pol: 1.38, rad: 250, ty: 95, shift: -0.5 },  set: { skin: 1 } },
   { id: 'parts',   cam: { az: 4.1, pol: 1.1,  rad: 560, ty: 100, shift: 0.55 }, set: { explode: 1 } },
   { id: 'day',     cam: { az: 5.0, pol: 1.2,  rad: 470, ty: 70, shift: -0.55 }, set: { explode: 0, day: 1 } },
-  { id: 'dusk',    cam: { az: 5.9, pol: 1.32, rad: 400, ty: 60, shift: 0 },     set: { dusk: 1 } },
+  { id: 'dusk',    cam: { az: 5.9, pol: 1.32, rad: 400, ty: 60, shift: 0.55 },     set: { dusk: 1 } },
 ];
 
 export function buildStory({ onChange, reducedMotion }) {
+  Object.assign(S, CHAPTERS[0].cam);
+
   // the opening: the plan draws itself before anyone scrolls
   if (reducedMotion) {
     S.draw = 1;

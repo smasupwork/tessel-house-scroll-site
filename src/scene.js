@@ -20,12 +20,13 @@ const PANEL_W = 3;
 const C = {
   ink:      new THREE.Color('#0e2440'),   // blueprint background
   inkFill:  new THREE.Color('#163456'),   // blueprint solids
+  inkGlass: new THREE.Color('#2b5f94'),   // blueprint glass, lighter and see-through
   line:     new THREE.Color('#9fc3e6'),   // blueprint lines
   sky:      new THREE.Color('#dfe8ee'),   // daylight background
   concrete: new THREE.Color('#d3cec4'),
   glass:    new THREE.Color('#86adbf'),
   night:    new THREE.Color('#141a2c'),
-  glow:     new THREE.Color('#f0c070'),   // lit windows at dusk
+  glow:     new THREE.Color('#f1c98c'),   // lit windows at dusk
   cityDay:  new THREE.Color('#c9c4bb'),
 };
 
@@ -44,7 +45,7 @@ function boxFromBase(w, h, d) {
 export function buildScene() {
   const scene = new THREE.Scene();
   scene.background = C.ink.clone();
-  scene.fog = new THREE.Fog(C.ink.clone(), 500, 1400);
+  scene.fog = new THREE.Fog(C.ink.clone(), 700, 1900);
 
   const hemi = new THREE.HemisphereLight('#ffffff', '#6b7280', 0);
   const sun = new THREE.DirectionalLight('#fff4e0', 0);
@@ -86,15 +87,15 @@ export function buildScene() {
     scene.background.copy(_c);
     scene.fog.color.copy(_c);
     ground.material.color.copy(_c);
-    scene.fog.near = lerp(500, 300, dusk);
+    scene.fog.near = lerp(700, 1000, day) * lerp(1, 0.6, dusk);
 
     solid.color.copy(C.inkFill).lerp(C.concrete, day).lerp(C.concrete.clone().multiplyScalar(0.35), dusk);
     cityMat.color.copy(C.inkFill).lerp(C.cityDay, day).lerp(C.cityDay.clone().multiplyScalar(0.3), dusk);
-    glass.color.copy(C.inkFill).lerp(C.glass, day).lerp(C.glass.clone().multiplyScalar(0.3), dusk);
-    glass.opacity = lerp(1, 0.8, day);
+    glass.color.copy(C.inkGlass).lerp(C.glass, day).lerp(C.glass.clone().multiplyScalar(0.25), dusk);
+    glass.opacity = lerp(0.55, 0.85, day);
     glassLit.color.copy(glass.color);
     glassLit.opacity = glass.opacity;
-    glassLit.emissiveIntensity = dusk * 1.6;
+    glassLit.emissiveIntensity = dusk * 0.95;
 
     lineMat.opacity = lerp(0.9, 0.1, day);
     lineFaint.opacity = lerp(0.25, 0.04, day);

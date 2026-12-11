@@ -8,6 +8,8 @@ const _target = new THREE.Vector3();
 const _right = new THREE.Vector3();
 const _up = new THREE.Vector3(0, 1, 0);
 
+let sideRoom = 1; // 0 on portrait screens, where the text sits under the tower instead of beside it
+
 export function makeCamera() {
   const camera = new THREE.PerspectiveCamera(38, 1, 1, 4000);
 
@@ -22,7 +24,8 @@ export function makeCamera() {
     camera.lookAt(_target);
     // push the tower to one side of the screen so the text has room on the other
     _right.setFromMatrixColumn(camera.matrix, 0);
-    const slide = S.shift * S.rad * 0.3;
+    // positive shift puts the tower on the right of the screen (text on the left), negative on the left
+    const slide = -S.shift * S.rad * 0.4 * sideRoom;
     camera.position.addScaledVector(_right, slide);
     _target.addScaledVector(_right, slide);
     camera.lookAt(_target);
@@ -32,6 +35,7 @@ export function makeCamera() {
     camera.aspect = w / h;
     // on tall phone screens pull back so the tower still fits
     camera.fov = w < h ? 52 : 38;
+    sideRoom = w < 720 ? 0 : 1;
     camera.updateProjectionMatrix();
   }
 
