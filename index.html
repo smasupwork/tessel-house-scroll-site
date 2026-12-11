@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tessel House: thirty-eight floors, drawn as you scroll</title>
+<meta name="description" content="A scroll-driven 3D launch site for Tessel House, a fictional 38-storey tower. The plan draws itself, the frame stacks up, the glass flies in and the lights come on as you scroll.">
+<meta name="theme-color" content="#0e2440">
+<meta property="og:title" content="Tessel House: thirty-eight floors, drawn as you scroll">
+<meta property="og:description" content="A scroll-driven 3D launch site. Scroll and the tower builds itself.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e2440'/%3E%3Crect x='10' y='6' width='12' height='20' fill='none' stroke='%239fc3e6' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="loading" role="status">Drawing the plan…</div>
+
+<header class="top">
+  <a class="brand" href="#top">Tessel House</a>
+  <nav aria-label="Page">
+    <a href="#rise">The tower</a>
+    <a href="#parts">Inside</a>
+    <a href="#dusk">Register</a>
+  </nav>
+</header>
+
+<main id="story">
+  <section class="chapter hero" id="top" data-side="centre">
+    <div class="card">
+      <p class="where">Corner of Quay Street and Mill Lane</p>
+      <h1>Thirty-eight floors,<br>drawn as you scroll.</h1>
+      <p class="lede">Tessel House is a fictional tower, made to show what a launch site can do when the building is the page. Scroll, and it draws itself.</p>
+      <p class="hint" aria-hidden="true"><span class="mouse"></span>Scroll</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="rise" data-side="left">
+    <div class="card">
+      <h2>From the plan, up.</h2>
+      <p>The footprint is 36 by 24 metres on a 52 by 40 podium. Thirty-eight floors at 3.6 metres each put the roof at 137 metres, which is the height of the outline rising out of the drawing beside you.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="city" data-side="right">
+    <div class="card">
+      <h2>A street that was already here.</h2>
+      <p>The blocks around the site rise next, nearest first. Nothing in this neighbourhood is taller than the podium plus twenty floors, so every home from level 21 up looks over the roofs.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="frame" data-side="left">
+    <div class="card">
+      <h2>Built from the core out.</h2>
+      <p>A 10 by 8 metre concrete core carries the lifts, stairs and services. Floor plates stack onto it one at a time, bottom to top, the way the crane would place them.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="skin" data-side="right">
+    <div class="card">
+      <h2>Wrapped in glass.</h2>
+      <p>1,700 panels, each 3 metres wide and a floor tall, fly into place. Watch the lower floors close up first; the crown is still open when this card arrives.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="parts" data-side="left">
+    <div class="card">
+      <h2>Three buildings in one.</h2>
+      <dl class="parts">
+        <div><dt>Crown</dt><dd>Levels 33 to 38. Six floors set back on all sides, with terraces on the setback.</dd></div>
+        <div><dt>Body</dt><dd>Levels 5 to 32. Twenty-eight floors of two- and three-bedroom homes.</dd></div>
+        <div><dt>Podium</dt><dd>Levels 1 to 4. Shops at street level, then a gym, a pool and the residents' lounge.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="chapter" id="day" data-side="right">
+    <div class="card">
+      <h2>The same tower, in daylight.</h2>
+      <p>The drawing becomes a model: concrete, glass and the low afternoon sun. The exploded parts settle back together as the colour comes in.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="dusk" data-side="centre">
+    <div class="card">
+      <h2>Lights on.</h2>
+      <p>Homes from the eighth floor up are released first. Leave an email and we will send the floor plans and the price list the day they are ready.</p>
+      <form class="register" onsubmit="event.preventDefault(); this.querySelector('.done').hidden = false;">
+        <label for="email">Email</label>
+        <div class="row">
+          <input id="email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+          <button type="submit">Register interest</button>
+        </div>
+        <p class="done" hidden>Registered. This is a demo, so nothing was sent.</p>
+      </form>
+      <p class="fine">Tessel House is not a real building. This page is a Jugrafiya demo of a scroll-driven 3D site, built with Three.js and GSAP.</p>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
