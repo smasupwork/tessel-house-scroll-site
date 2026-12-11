@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { S } from './state.js';
 import { stagger, easeOut, lerp, seededRandom } from './math.js';
+import { buildSky } from './sky.js';
 
 // ---- the building, in metres ----------------------------------------------
 export const FLOOR_H = 3.6;
@@ -44,8 +45,9 @@ function boxFromBase(w, h, d) {
 
 export function buildScene() {
   const scene = new THREE.Scene();
-  scene.background = C.ink.clone();
-  scene.fog = new THREE.Fog(C.ink.clone(), 700, 1900);
+  scene.fog = new THREE.Fog(C.ink.clone(), 700, 2300);
+  const sky = buildSky();
+  scene.add(sky.mesh);
 
   const hemi = new THREE.HemisphereLight('#ffffff', '#6b7280', 0);
   const sun = new THREE.DirectionalLight('#fff4e0', 0);
@@ -64,7 +66,7 @@ export function buildScene() {
   const lineFaint = new THREE.LineBasicMaterial({ color: C.line, transparent: true, opacity: 0.25 });
 
   // ---- ground: a drawing on paper --------------------------------------------
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: C.ink, roughness: 1 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: C.ink, roughness: 1 }));
   ground.position.y = -0.05;
   scene.add(ground);
 
@@ -84,9 +86,9 @@ export function buildScene() {
     // look: blueprint -> day -> dusk
     const day = S.day, dusk = S.dusk;
     _c.copy(C.ink).lerp(C.sky, day).lerp(C.night, dusk);
-    scene.background.copy(_c);
-    scene.fog.color.copy(_c);
-    ground.material.color.copy(_c);
+    sky.update();
+    scene.fog.color.copy(sky.horizon());
+    ground.material.color.copy(_c).lerp(sky.horizon(), 0.5);
     scene.fog.near = lerp(700, 1000, day) * lerp(1, 0.6, dusk);
 
     solid.color.copy(C.inkFill).lerp(C.concrete, day).lerp(C.concrete.clone().multiplyScalar(0.35), dusk);

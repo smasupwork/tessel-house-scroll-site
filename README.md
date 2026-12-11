@@ -25,6 +25,7 @@ src/state.js        every number scrolling can change: 8 story values and 5 came
 src/story.js        the storyboard: one GSAP timeline tied to scroll that tweens the state
 src/scene.js        builds the tower, plan and city, and redraws them from the state
 src/camera.js       turns the 5 camera numbers into a position and a look direction
+src/sky.js          a sky dome with a small GLSL gradient shader, recoloured by the day and dusk values
 src/math.js         stagger(), easing and a seeded random, with tests in math.test.js
 ```
 
@@ -40,7 +41,8 @@ npm test
 npm run build     # static site in dist/
 ```
 
-Pushing to `main` builds and deploys to GitHub Pages through `.github/workflows/pages.yml`.
+Pushing to `main` builds and deploys to GitHub Pages through `.github/workflows/pages.yml`. The same
+`npm run build` with publish directory `dist` deploys it on Netlify or Cloudflare Pages.
 
 ## Notes
 
